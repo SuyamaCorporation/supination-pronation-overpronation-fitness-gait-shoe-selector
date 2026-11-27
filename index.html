@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>回外・回内 足形 シューズセレクター</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 min-h-screen">
+<div class="max-w-lg mx-auto p-4">
+  <h1 class="text-2xl font-bold text-center text-blue-800 mb-1">👟 足形 シューズセレクター</h1>
+  <p class="text-center text-gray-500 text-sm mb-5">3ステップ診断で適切なランニングシューズを探す</p>
+
+  <!-- Step indicator -->
+  <div class="flex justify-between mb-6" id="stepIndicator">
+    <div class="step-dot flex flex-col items-center gap-1" id="dot-1">
+      <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">1</div>
+      <span class="text-xs text-blue-600">濡れ足跡</span>
+    </div>
+    <div class="flex-1 flex items-center px-2 pt-4"><div class="h-1 w-full bg-gray-300" id="line-1"></div></div>
+    <div class="step-dot flex flex-col items-center gap-1" id="dot-2">
+      <div class="w-8 h-8 rounded-full bg-gray-300 text-gray-500 flex items-center justify-center font-bold text-sm" id="dot2-circle">2</div>
+      <span class="text-xs text-gray-400" id="dot2-label">かかと摩耗</span>
+    </div>
+    <div class="flex-1 flex items-center px-2 pt-4"><div class="h-1 w-full bg-gray-300" id="line-2"></div></div>
+    <div class="step-dot flex flex-col items-center gap-1" id="dot-3">
+      <div class="w-8 h-8 rounded-full bg-gray-300 text-gray-500 flex items-center justify-center font-bold text-sm" id="dot3-circle">3</div>
+      <span class="text-xs text-gray-400" id="dot3-label">アーチ高さ</span>
+    </div>
+  </div>
+
+  <!-- Quiz Steps -->
+  <div id="quizSection">
+    <!-- Step 1 -->
+    <div id="step1" class="bg-white rounded-2xl shadow p-5 mb-4">
+      <h2 class="font-bold text-lg text-gray-800 mb-2">ステップ 1：濡れ足跡テスト</h2>
+      <p class="text-sm text-gray-600 mb-4">足を水で濡らしてコンクリートや紙の上に乗り、足跡の形を観察してください。土踏まず部分の見え方はどれですか？</p>
+      <div class="space-y-2">
+        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:border-blue-400 transition" aria-label="土踏まずがほとんど見えない">
+          <input type="radio" name="q1" value="high" class="accent-blue-600">
+          <div>
+            <div class="font-semibold text-gray-800">土踏まずがほとんど見えない</div>
+            <div class="text-xs text-gray-500">細い線または全く接触しない</div>
+          </div>
+        </label>
+        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:border-blue-400 transition" aria-label="土踏まずが半分程度見える">
+          <input type="radio" name="q1" value="normal" class="accent-blue-600">
+          <div>
+            <div class="font-semibold text-gray-800">土踏まずが半分程度見える</div>
+            <div class="text-xs text-gray-500">内側に適度なくびれがある</div>
+          </div>
+        </label>
+        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:border-blue-400 transition" aria-label="足全体がべったり見える">
+          <input type="radio" name="q1" value="flat" class="accent-blue-600">
+          <div>
+            <div class="font-semibold text-gray-800">足全体がべったり見える</div>
+            <div class="text-xs text-gray-500">土踏まずのくびれがほとんどない</div>
+          </div>
+        </label>
+      </div>
+      <button onclick="nextStep(1)" class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-xl font-bold transition" aria-label="次のステップへ">次へ →</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="step2" class="hidden bg-white rounded-2xl shadow p-5 mb-4">
+      <h2 class="font-bold text-lg text-gray-800 mb-2">ステップ 2：かかとの摩耗パターン</h2>
+      <p class="text-sm text-gray-600 mb-4">使用中のランニングシューズのかかと部分の摩耗具合を確認してください。</p>
+      <div class="space-y-2">
+        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:border-blue-400 transition" aria-label="外側が多く摩耗">
+          <input type="radio" name="q2" value="outer" class="accent-blue-600">
+          <div>
+            <div class="font-semibold text-gray-800">外側が多く摩耗している</div>
+            <div class="text-xs text-gray-500">小指側・外側エッジに偏った摩耗</div>
+          </div>
+        </label>
+        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:border-blue-400 transition" aria-label="均等に摩耗">
+          <input type="radio" name="q2" value="even" class="accent-blue-600">
+          <div>
+            <div class="font-semibold text-gray-800">ほぼ均等に摩耗している</div>
+            <div class="text-xs text-gray-500">かかと中央から均等に消耗</div>
+          </div>
+        </label>
+        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:border-blue-400 transition" aria-label="内側が多く摩耗">
+          <input type="radio" name="q2" value="inner" class="accent-blue-600">
+          <div>
+            <div class="font-semibold text-gray-800">内側が多く摩耗している</div>
+            <div class="text-xs text-gray-500">親指側・内側エッジに偏った摩耗</div>
+          </div>
+        </label>
+      </div>
+      <div class="flex gap-2 mt-4">
+        <button onclick="prevStep(2)" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 rounded-xl font-bold transition" aria-label="前のステップへ">← 戻る</button>
+        <button onclick="nextStep(2)" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-xl font-bold transition" aria-label="次のステップへ">次へ →</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="step3" class="hidden bg-white rounded-2xl shadow p-5 mb-4">
+      <h2 class="font-bold text-lg text-gray-800 mb-2">ステップ 3：アーチの高さ</h2>
+      <p class="text-sm text-gray-600 mb-4">座った状態で土踏まず部分に指を入れてみてください。</p>
+      <div class="space-y-2">
+        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:border-blue-400 transition" aria-label="指が入らないほど高い">
+          <input type="radio" name="q3" value="high" class="accent-blue-600">
+          <div>
+            <div class="font-semibold text-gray-800">指が入らないほど高い</div>
+            <div class="text-xs text-gray-500">土踏まずが非常に高くアーチ型</div>
+          </div>
+        </label>
+        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:border-blue-400 transition" aria-label="指1本分くらい入る">
+          <input type="radio" name="q3" value="normal" class="accent-blue-600">
+          <div>
+            <div class="font-semibold text-gray-800">指1本分くらい入る</div>
+            <div class="text-xs text-gray-500">標準的なアーチ高さ</div>
+          </div>
+        </label>
+        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:border-blue-400 transition" aria-label="べったりと接地している">
+          <input type="radio" name="q3" value="flat" class="accent-blue-600">
+          <div>
+            <div class="font-semibold text-gray-800">べったりと接地している</div>
+            <div class="text-xs text-gray-500">扁平足・アーチが低い</div>
+          </div>
+        </label>
+      </div>
+      <div class="flex gap-2 mt-4">
+        <button onclick="prevStep(3)" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 rounded-xl font-bold transition" aria-label="前のステップへ">← 戻る</button>
+        <button onclick="showResult()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-xl font-bold transition" aria-label="診断結果を表示">診断結果を見る</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div id="resultSection" class="hidden">
+    <div id="resultCard" class="bg-white rounded-2xl shadow p-6 mb-4"></div>
+    <div id="shoeCard" class="bg-white rounded-2xl shadow p-5 mb-4"></div>
+    <div id="tipsCard" class="bg-white rounded-2xl shadow p-5 mb-4"></div>
+    <div class="flex gap-2">
+      <button onclick="restart()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 rounded-xl font-bold transition" aria-label="もう一度診断">もう一度診断</button>
+      <button onclick="saveResult()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-xl font-bold transition" aria-label="結果を保存">💾 結果を保存</button>
+    </div>
+    <div id="savedMsg" class="hidden text-center text-green-600 mt-2 text-sm font-semibold">保存しました！</div>
+  </div>
+</div>
+
+<script>
+const results = {
+  supination: {
+    label: '回外足（サピネーション）',
+    icon: '↗️',
+    color: 'bg-orange-100 border-orange-300',
+    textColor: 'text-orange-800',
+    desc: '足が外側に傾く傾向があります。着地時に外側エッジに体重がかかり、衝撃吸収が不十分になりがちです。足首を捻挫しやすいタイプです。',
+    shoeCategory: 'ニュートラルシューズ（クッション重視型）',
+    shoeDesc: 'アーチサポートが少なく、全体的にクッション性の高いシューズが適しています。硬いソールや矯正系シューズは避けましょう。',
+    tips: [
+      '着地は足の中央〜内側意識でランニングする',
+      '足首の柔軟性を高めるストレッチを毎日行う',
+      '走行距離500kmでシューズを交換する',
+      '週1回以上、足首回しや足指グーパー運動を実施',
+    ],
+  },
+  neutral: {
+    label: '中立足（ニュートラル）',
+    icon: '✅',
+    color: 'bg-green-100 border-green-300',
+    textColor: 'text-green-800',
+    desc: '理想的な足の接地パターンです。着地時に足が自然に内側にロールし、衝撃を効果的に吸収します。最も幅広いシューズが選べます。',
+    shoeCategory: 'ニュートラルシューズ / スタビリティシューズ',
+    shoeDesc: '多くのランニングシューズが適合します。クッションとサポートのバランスが良い標準的なランニングシューズを選びましょう。',
+    tips: [
+      '現在の走り方を維持しましょう',
+      '月間走行距離に応じてシューズを選択する',
+      '試し履きは夕方以降（足がむくむ時間帯）が最適',
+      '定期的な足の柔軟体操でコンディションを維持',
+    ],
+  },
+  overpronation: {
+    label: '回内足（オーバープロネーション）',
+    icon: '↙️',
+    color: 'bg-red-100 border-red-300',
+    textColor: 'text-red-800',
+    desc: '足が着地後に過度に内側にロールする傾向があります。膝・すね・足底筋膜炎などのリスクが高まります。適切なサポートが重要です。',
+    shoeCategory: 'スタビリティ / モーションコントロールシューズ',
+    shoeDesc: 'メディアルポスト（内側強化）やガイドレール機能を持つシューズが適しています。過回内が強い場合はモーションコントロールシューズを検討しましょう。',
+    tips: [
+      '足底筋膜ストレッチを毎朝起床時に実施',
+      '必要に応じてインソール（矯正用）を使用する',
+      '走行前のカーフレイズ（かかと上げ）で足を活性化',
+      '整形外科や専門シューフィッターへの相談を推奨',
+    ],
+  },
+};
+
+function getScore(q1, q2, q3) {
+  let score = 0;
+  if (q1 === 'high') score -= 2;
+  if (q1 === 'flat') score += 2;
+  if (q2 === 'outer') score -= 2;
+  if (q2 === 'inner') score += 2;
+  if (q3 === 'high') score -= 2;
+  if (q3 === 'flat') score += 2;
+  if (score <= -2) return 'supination';
+  if (score >= 2) return 'overpronation';
+  return 'neutral';
+}
+
+function nextStep(step) {
+  const q = document.querySelector(`input[name="q${step}"]:checked`);
+  if (!q) { alert(`ステップ ${step} を選択してください`); return; }
+  document.getElementById('step' + step).classList.add('hidden');
+  document.getElementById('step' + (step + 1)).classList.remove('hidden');
+  updateDots(step + 1);
+}
+
+function prevStep(step) {
+  document.getElementById('step' + step).classList.add('hidden');
+  document.getElementById('step' + (step - 1)).classList.remove('hidden');
+  updateDots(step - 1);
+}
+
+function updateDots(active) {
+  for (let i = 1; i <= 3; i++) {
+    const circle = document.getElementById('dot' + i + '-circle');
+    const label = document.getElementById('dot' + i + '-label');
+    if (!circle) continue;
+    if (i < active) {
+      circle.className = 'w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center font-bold text-sm';
+      if (label) label.className = 'text-xs text-green-600';
+    } else if (i === active) {
+      circle.className = 'w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm';
+      if (label) label.className = 'text-xs text-blue-600';
+    } else {
+      circle.className = 'w-8 h-8 rounded-full bg-gray-300 text-gray-500 flex items-center justify-center font-bold text-sm';
+      if (label) label.className = 'text-xs text-gray-400';
+    }
+  }
+}
+
+function showResult() {
+  const q3 = document.querySelector('input[name="q3"]:checked');
+  if (!q3) { alert('ステップ3を選択してください'); return; }
+  const q1 = document.querySelector('input[name="q1"]:checked').value;
+  const q2 = document.querySelector('input[name="q2"]:checked').value;
+  const q3v = q3.value;
+  const type = getScore(q1, q2, q3v);
+  const r = results[type];
+
+  document.getElementById('resultCard').innerHTML = ` // xss-ok: 内部定数のみ・ユーザー入力なし
+    <div class="border-2 ${r.color} rounded-xl p-4 text-center">
+      <div class="text-4xl mb-2">${r.icon}</div>
+      <h2 class="text-2xl font-bold ${r.textColor} mb-2">${r.label}</h2>
+      <p class="text-gray-700 text-sm">${r.desc}</p>
+    </div>
+  `;
+  document.getElementById('shoeCard').innerHTML = ` // xss-ok: 内部定数のみ・ユーザー入力なし
+    <h3 class="font-bold text-gray-800 mb-2">👟 おすすめシューズカテゴリ</h3>
+    <div class="bg-blue-50 rounded-xl p-3 mb-2">
+      <span class="font-bold text-blue-800">${r.shoeCategory}</span>
+    </div>
+    <p class="text-sm text-gray-600">${r.shoeDesc}</p>
+  `;
+  document.getElementById('tipsCard').innerHTML = ` // xss-ok: 内部定数のみ・ユーザー入力なし
+    <h3 class="font-bold text-gray-800 mb-2">💡 ケアのポイント</h3>
+    <ul class="space-y-2">
+      ${r.tips.map(t => `<li class="flex items-start gap-2 text-sm text-gray-700"><span class="text-blue-500 mt-0.5">•</span>${t}</li>`).join('')}
+    </ul>
+  `;
+
+  document.getElementById('quizSection').classList.add('hidden');
+  document.getElementById('resultSection').classList.remove('hidden');
+
+  // Save last result type
+  localStorage.setItem('shoeSelector-lastType', type);
+}
+
+function saveResult() {
+  const type = localStorage.getItem('shoeSelector-lastType');
+  if (!type) return;
+  const saved = { type, label: results[type].label, date: new Date().toLocaleString('ja-JP') };
+  localStorage.setItem('shoeSelector-savedResult', JSON.stringify(saved));
+  document.getElementById('savedMsg').classList.remove('hidden');
+  setTimeout(() => document.getElementById('savedMsg').classList.add('hidden'), 2000);
+}
+
+function restart() {
+  ['q1','q2','q3'].forEach(n => {
+    document.querySelectorAll(`input[name="${n}"]`).forEach(r => r.checked = false);
+  });
+  document.getElementById('step1').classList.remove('hidden');
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('step3').classList.add('hidden');
+  document.getElementById('quizSection').classList.remove('hidden');
+  document.getElementById('resultSection').classList.add('hidden');
+  updateDots(1);
+}
+
+updateDots(1);
+</script>
+</body>
+</html>
